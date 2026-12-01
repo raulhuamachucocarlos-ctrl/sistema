@@ -1,0 +1,67 @@
+/* Estilos globales Menu4D — tema sillar / volcán / rocoto */
+@import "tailwindcss"; /* carga el framework Tailwind */
+
+@theme { /* declara los tokens de diseño de la marca */
+  --font-display: "Fraunces", serif; /* tipografía para títulos */
+  --font-sans: "Manrope", system-ui, sans-serif; /* tipografía para texto */
+  --color-sillar: #f3eee6; /* color claro de sillar */
+  --color-stone: #e6dfd2; /* color piedra */
+  --color-ink: #1c1915; /* color de texto principal */
+  --color-ash: #4a433a; /* color de texto secundario */
+  --color-rocoto: #b42318; /* color rojo rocoto */
+  --color-rocoto-dark: #8a1a12; /* variante oscura del rocoto */
+  --color-volcan: #2a2420; /* color volcán oscuro */
+  --color-gold: #c4a35a; /* color dorado de acento */
+} /* cierra los tokens de tema */
+
+* { /* aplica la regla a todos los elementos */
+  box-sizing: border-box; /* incluye borde y padding en el ancho */
+} /* cierra la regla universal */
+
+html, /* aplica altura mínima al documento */
+body, /* aplica altura mínima al cuerpo */
+#root { /* aplica altura mínima al contenedor React */
+  min-height: 100%; /* asegura que ocupen toda la altura */
+} /* cierra el grupo de altura */
+
+body { /* estiliza el cuerpo de la página */
+  margin: 0; /* elimina el margen por defecto */
+  font-family: var(--font-sans); /* usa la tipografía de interfaz */
+  color: var(--color-ink); /* aplica el color de texto principal */
+  background: /* define el fondo degradado de la marca */
+    radial-gradient(ellipse at top left, rgba(196, 163, 90, 0.12), transparent 45%), /* brillo dorado arriba a la izquierda */
+    radial-gradient(ellipse at bottom right, rgba(180, 35, 24, 0.08), transparent 40%), /* brillo rocoto abajo a la derecha */
+    linear-gradient(160deg, #f7f2ea 0%, #ebe4d8 55%, #e4dccf 100%); /* degradado base diagonal */
+} /* cierra body */
+
+/* Utilidades de marca */
+.font-display { /* utilidad para aplicar la tipografía de títulos */
+  font-family: var(--font-display); /* usa Fraunces */
+} /* cierra .font-display */
+
+@media print { /* ajusta los estilos al imprimir */
+  body.printing-table-qr * { /* oculta todo durante la impresión de QR */
+    visibility: hidden !important; /* fuerza el ocultamiento */
+  } /* cierra el ocultamiento general */
+
+  body.printing-table-qr .table-qr-print-active, /* selecciona el bloque QR a imprimir */
+  body.printing-table-qr .table-qr-print-active * { /* selecciona también sus hijos */
+    visibility: visible !important; /* los fuerza a mostrarse */
+  } /* cierra la visibilidad del QR */
+
+  body.printing-table-qr .table-qr-print-active { /* coloca el QR como única página */
+    position: fixed !important; /* lo fija en la hoja */
+    inset: 0 !important; /* lo extiende a todos los bordes */
+    width: 100% !important; /* ocupa todo el ancho */
+    max-width: none !important; /* elimina el límite de ancho */
+    margin: 0 !important; /* quita márgenes */
+    padding: 2rem !important; /* añade espacio interior */
+    background: white !important; /* asegura fondo blanco */
+    color: black !important; /* asegura texto negro */
+    box-shadow: none !important; /* elimina sombras */
+  } /* cierra el bloque QR */
+
+  body.printing-table-qr .table-qr-print-controls { /* selecciona los controles de impresión */
+    display: none !important; /* los oculta en la hoja impresa */
+  } /* cierra los controles */
+} /* cierra @media print */

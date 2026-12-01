@@ -1,0 +1,184 @@
+.counter { /* define el estilo del contador */
+  font-size: 16px; /* fija el tamaño de letra */
+  padding: 5px 10px; /* aplica espacio interior */
+  border-radius: 5px; /* redondea las esquinas */
+  color: var(--accent); /* usa el color de acento */
+  background: var(--accent-bg); /* usa el fondo de acento */
+  border: 2px solid transparent; /* reserva borde invisible */
+  transition: border-color 0.3s; /* anima el cambio de borde */
+  margin-bottom: 24px; /* separa el contador del contenido inferior */
+
+  &:hover { /* aplica estilos al pasar el cursor */
+    border-color: var(--accent-border); /* muestra el borde de acento */
+  } /* cierra hover */
+  &:focus-visible { /* aplica estilos al enfocar con teclado */
+    outline: 2px solid var(--accent); /* dibuja un contorno de acento */
+    outline-offset: 2px; /* separa el contorno del elemento */
+  } /* cierra focus-visible */
+} /* cierra .counter */
+
+.hero { /* contiene la composición visual principal */
+  position: relative; /* sirve de referencia para los elementos absolutos */
+
+  .base, /* aplica la misma regla a la capa base */
+  .framework, /* aplica la misma regla a la capa framework */
+  .vite { /* aplica la misma regla a la capa vite */
+    inset-inline: 0; /* centra horizontalmente las capas */
+    margin: 0 auto; /* refuerza el centrado */
+  } /* cierra el grupo de capas */
+
+  .base { /* estiliza la capa base */
+    width: 170px; /* fija su ancho */
+    position: relative; /* mantiene la capa en el flujo */
+    z-index: 0; /* coloca la capa en el plano inferior */
+  } /* cierra .base */
+
+  .framework, /* comparte estilos con la capa vite */
+  .vite { /* coloca las capas superpuestas */
+    position: absolute; /* saca las capas del flujo */
+  } /* cierra el grupo de capas absolutas */
+
+  .framework { /* estiliza la capa del framework */
+    z-index: 1; /* la coloca sobre la base */
+    top: 34px; /* la desplaza hacia abajo */
+    height: 28px; /* fija su altura */
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) /* aplica la perspectiva y rotaciones */
+      scale(1.4); /* amplía la capa */
+  } /* cierra .framework */
+
+  .vite { /* estiliza la capa de Vite */
+    z-index: 0; /* la mantiene en el plano inferior */
+    top: 107px; /* la desplaza hacia abajo */
+    height: 26px; /* fija su altura */
+    width: auto; /* conserva su proporción */
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) /* aplica la perspectiva y rotaciones */
+      scale(0.8); /* reduce la capa */
+  } /* cierra .vite */
+} /* cierra .hero */
+
+#center { /* centra el contenido del área intermedia */
+  display: flex; /* activa el layout flexible */
+  flex-direction: column; /* apila los elementos */
+  gap: 25px; /* separa los elementos apilados */
+  place-content: center; /* centra el contenido vertical y horizontalmente */
+  place-items: center; /* centra cada elemento */
+  flex-grow: 1; /* ocupa el espacio disponible */
+
+  @media (max-width: 1024px) { /* ajusta el centrado en pantallas pequeñas */
+    padding: 32px 20px 24px; /* reduce los márgenes internos */
+    gap: 18px; /* reduce la separación */
+  } /* cierra la media query */
+} /* cierra #center */
+
+#next-steps { /* organiza los pasos siguientes */
+  display: flex; /* los coloca en fila */
+  border-top: 1px solid var(--border); /* añade una línea superior */
+  text-align: left; /* alinea el texto a la izquierda */
+
+  & > div { /* aplica estilos a cada bloque hijo */
+    flex: 1 1 0; /* reparte el espacio por igual */
+    padding: 32px; /* da espacio interior */
+    @media (max-width: 1024px) { /* ajusta el espacio en móviles */
+      padding: 24px 20px; /* reduce el relleno */
+    } /* cierra la media query del bloque */
+  } /* cierra los bloques hijos */
+
+  .icon { /* estiliza el icono de cada paso */
+    margin-bottom: 16px; /* lo separa del texto */
+    width: 22px; /* fija su ancho */
+    height: 22px; /* fija su alto */
+  } /* cierra .icon */
+
+  @media (max-width: 1024px) { /* adapta los pasos a móviles */
+    flex-direction: column; /* apila los bloques */
+    text-align: center; /* centra el texto */
+  } /* cierra la media query de #next-steps */
+} /* cierra #next-steps */
+
+#docs { /* estiliza el bloque de documentación */
+  border-right: 1px solid var(--border); /* lo separa del bloque vecino */
+
+  @media (max-width: 1024px) { /* ajusta el borde en móviles */
+    border-right: none; /* quita el borde lateral */
+    border-bottom: 1px solid var(--border); /* lo sustituye por uno inferior */
+  } /* cierra la media query de #docs */
+} /* cierra #docs */
+
+#next-steps ul { /* organiza la lista de enlaces */
+  list-style: none; /* quita las viñetas */
+  padding: 0; /* elimina el relleno por defecto */
+  display: flex; /* coloca los enlaces en fila */
+  gap: 8px; /* separa los enlaces */
+  margin: 32px 0 0; /* aparta la lista del contenido previo */
+
+  .logo { /* estiliza el logotipo dentro de la lista */
+    height: 18px; /* fija su altura */
+  } /* cierra .logo */
+
+  a { /* estiliza cada enlace social */
+    color: var(--text-h); /* usa el color de texto principal */
+    font-size: 16px; /* fija el tamaño de letra */
+    border-radius: 6px; /* redondea el enlace */
+    background: var(--social-bg); /* aplica el fondo social */
+    display: flex; /* alinea icono y texto */
+    padding: 6px 12px; /* da espacio interior */
+    align-items: center; /* centra verticalmente */
+    gap: 8px; /* separa icono y texto */
+    text-decoration: none; /* quita el subrayado */
+    transition: box-shadow 0.3s; /* anima la sombra */
+
+    &:hover { /* resalta el enlace al pasar el cursor */
+      box-shadow: var(--shadow); /* aplica la sombra definida */
+    } /* cierra hover del enlace */
+    .button-icon { /* estiliza el icono del enlace */
+      height: 18px; /* fija su altura */
+      width: 18px; /* fija su ancho */
+    } /* cierra .button-icon */
+  } /* cierra los enlaces */
+
+  @media (max-width: 1024px) { /* adapta la lista a móviles */
+    margin-top: 20px; /* reduce el espacio superior */
+    flex-wrap: wrap; /* permite varias filas */
+    justify-content: center; /* centra los enlaces */
+
+    li { /* reparte el ancho en dos columnas */
+      flex: 1 1 calc(50% - 8px); /* calcula el ancho de cada elemento */
+    } /* cierra li en móviles */
+
+    a { /* ajusta los enlaces en móviles */
+      width: 100%; /* ocupa todo el ancho disponible */
+      justify-content: center; /* centra el contenido */
+      box-sizing: border-box; /* incluye padding en el ancho */
+    } /* cierra a en móviles */
+  } /* cierra la media query de la lista */
+} /* cierra #next-steps ul */
+
+#spacer { /* reserva espacio vertical */
+  height: 88px; /* fija la altura en escritorio */
+  border-top: 1px solid var(--border); /* añade una línea superior */
+  @media (max-width: 1024px) { /* reduce el espacio en móviles */
+    height: 48px; /* fija una altura menor */
+  } /* cierra la media query de #spacer */
+} /* cierra #spacer */
+
+.ticks { /* prepara los extremos decorativos */
+  position: relative; /* referencia para las marcas */
+  width: 100%; /* ocupa todo el ancho */
+
+  &::before, /* comparte estilos con la marca derecha */
+  &::after { /* define las marcas decorativas */
+    content: ''; /* genera el pseudoelemento */
+    position: absolute; /* lo sitúa respecto a .ticks */
+    top: -4.5px; /* lo desplaza hacia arriba */
+    border: 5px solid transparent; /* crea el triángulo con bordes */
+  } /* cierra las marcas */
+
+  &::before { /* coloca la marca izquierda */
+    left: 0; /* la fija en el borde izquierdo */
+    border-left-color: var(--border); /* colorea solo el borde izquierdo */
+  } /* cierra la marca izquierda */
+  &::after { /* coloca la marca derecha */
+    right: 0; /* la fija en el borde derecho */
+    border-right-color: var(--border); /* colorea solo el borde derecho */
+  } /* cierra la marca derecha */
+} /* cierra .ticks */

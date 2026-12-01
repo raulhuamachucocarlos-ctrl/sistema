@@ -1,0 +1,12 @@
+# Dependencias y artefactos
+node_modules
+*.log
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos subidos por el panel (usar disco persistente o almacenamiento externo en la nube)
+uploads/*
+!uploads/.gitkeep
