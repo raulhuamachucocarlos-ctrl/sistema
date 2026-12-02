@@ -3,11 +3,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://menu4d-api.onrender.com/api/:path*"
+      "destination": "https://sistema-1l1h.onrender.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://menu4d-api.onrender.com/uploads/:path*"
+      "destination": "https://sistema-1l1h.onrender.com/uploads/:path*"
     },
     {
       "source": "/(.*)",
